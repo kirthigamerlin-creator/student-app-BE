@@ -10,8 +10,9 @@ app.use(cors({origin: process.env.CLIENT_URL || "*"}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/student-management";
 
-mongoose.connect('mongodb://127.0.0.1:27017/student-management').then(() => {
+mongoose.connect(MONGO_URI).then(() => {
     console.log("DB connected successfully...");
 }).catch(() => {
     console.log("Failed to connect DB");
